@@ -158,7 +158,12 @@ function openTask(entry){
  const task=tasks[entry.day];
  document.getElementById("modal-kicker").textContent=entry.day===32?"Финальный сюрприз":"День "+entry.day+" · Адвент-календарь";
  document.getElementById("modal-title").textContent=task?task.title:(entry.day===31?"Новогодняя снежинка":"Символ удачи");
- document.getElementById("modal-copy").textContent=task?task.text:(entry.day===31?"Пусть в новом году будет больше поводов для радости!":"Пусть удача сопровождает тебя во всех начинаниях!");
+ const modalCopy=document.getElementById("modal-copy");
+ if(entry.day===10){
+  modalCopy.innerHTML='<strong>Пройди тест по ссылке:</strong> <a href="https://madte.st/PyyLMMbF" target="_blank" rel="noopener noreferrer">https://madte.st/PyyLMMbF</a><br><br><strong>Поделись скриншотом с результатами в чате Активности.</strong><br><strong>Дедлайн: до конца дня.</strong>';
+ }else{
+  modalCopy.textContent=task?task.text:(entry.day===31?"Пусть в новом году будет больше поводов для радости!":"Пусть удача сопровождает тебя во всех начинаниях!");
+ }
  const backdrop=document.getElementById("backdrop");
  backdrop.classList.add("open");
  document.getElementById("close").focus();
